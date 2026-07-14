@@ -1,4 +1,4 @@
-﻿<Dimension xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="e8ee2e70-a076-42df-be8c-4b3c4a002121" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+﻿<Dimension xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="4e63de89-11b0-4b52-b699-01339b5f8120" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
   <ID>Dim Tiempo</ID>
   <Name>Dim Tiempo</Name>
   <CreatedTimestamp>0001-01-01T05:00:00Z</CreatedTimestamp>
@@ -73,35 +73,30 @@
             <Shape Id="Id Tiempo" Expanded="true">
               <Attributes>
                 <Attribute Id="Id Tiempo" />
-                <Attribute Id="Dia" />
-                <Attribute Id="Nombre Dia" />
-                <Attribute Id="Nombre Mes" />
               </Attributes>
               <Position x="20" y="20" />
             </Shape>
             <Shape Id="Fecha" Expanded="true">
               <Attributes>
                 <Attribute Id="Fecha" />
+                <Attribute Id="Dia" />
+                <Attribute Id="Nombre Dia" />
               </Attributes>
               <Position x="167" y="20" />
             </Shape>
             <Shape Id="Mes" Expanded="true">
               <Attributes>
                 <Attribute Id="Mes" />
+                <Attribute Id="Nombre Mes" />
               </Attributes>
               <Position x="315" y="20" />
             </Shape>
-            <Shape Id="Trimestre" Expanded="false">
+            <Shape Id="Trimestre" Expanded="true">
               <Attributes>
                 <Attribute Id="Trimestre" />
-              </Attributes>
-              <Position x="462" y="20" />
-            </Shape>
-            <Shape Id="Ano" Expanded="true">
-              <Attributes>
                 <Attribute Id="Ano" />
               </Attributes>
-              <Position x="610" y="20" />
+              <Position x="462" y="20" />
             </Shape>
           </Shapes>
         </DiagramLayout>
@@ -110,76 +105,72 @@
   </Annotations>
   <LastProcessed>0001-01-01T05:00:00Z</LastProcessed>
   <State>Unprocessed</State>
-  <Source xsi:type="DataSourceViewBinding" dwd:design-time-name="67bf6f06-3055-49c9-b1df-424b0ac392c7">
+  <Source xsi:type="DataSourceViewBinding" dwd:design-time-name="6cfb2058-3628-4ed0-8fc2-4da16023bf81">
     <DataSourceViewID>Nova Market OLAP</DataSourceViewID>
   </Source>
   <Type>Time</Type>
   <UnknownMember>Visible</UnknownMember>
-  <ErrorConfiguration dwd:design-time-name="33edbaa2-097f-4a70-88e1-3e6bcaf1c473">
+  <ErrorConfiguration dwd:design-time-name="8f133c06-efd2-4410-ad4c-c2582834e0ae">
     <KeyNotFound>ReportAndStop</KeyNotFound>
     <KeyDuplicate>ReportAndStop</KeyDuplicate>
     <NullKeyNotAllowed>ReportAndStop</NullKeyNotAllowed>
   </ErrorConfiguration>
   <CurrentStorageMode>Molap</CurrentStorageMode>
   <Attributes>
-    <Attribute dwd:design-time-name="7c4c5e6f-b005-4d81-ba57-220b285f2fb4">
+    <Attribute dwd:design-time-name="1dc52d33-fcce-498c-857b-a5a1e5d499e4">
       <ID>Id Tiempo</ID>
       <Name>Id Tiempo</Name>
       <Usage>Key</Usage>
       <KeyColumns>
-        <KeyColumn dwd:design-time-name="c57e88e9-d5cb-436c-a1d7-57afb60c7354">
+        <KeyColumn dwd:design-time-name="472e136f-eeaf-435f-bd52-be00d9787d4e">
           <DataType>Integer</DataType>
           <NullProcessing>UnknownMember</NullProcessing>
-          <Source xsi:type="ColumnBinding" dwd:design-time-name="6fb4f16a-899c-4c5d-9ffa-b0c942763791">
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="e6dfc740-8754-4f01-8925-98f9e26679df">
             <TableID>dbo_Dim_Tiempo</TableID>
             <ColumnID>id_tiempo</ColumnID>
           </Source>
         </KeyColumn>
       </KeyColumns>
       <AttributeRelationships>
-        <AttributeRelationship dwd:design-time-name="30faeb84-507c-4021-978f-393868b0dbd0">
+        <AttributeRelationship dwd:design-time-name="a1c0a83b-0716-4d40-80a6-4684dfdd5d4b">
           <AttributeID>Fecha</AttributeID>
           <Name>Fecha</Name>
-        </AttributeRelationship>
-        <AttributeRelationship dwd:design-time-name="a957a57a-fb31-46b2-87dc-2f3ca597871d">
-          <AttributeID>Nombre Mes</AttributeID>
-          <Name>Nombre Mes</Name>
-        </AttributeRelationship>
-        <AttributeRelationship dwd:design-time-name="045ec717-c165-4b87-b444-8bb9b9640c9c">
-          <AttributeID>Dia</AttributeID>
-          <Name>Dia</Name>
-        </AttributeRelationship>
-        <AttributeRelationship dwd:design-time-name="e664a811-8a76-4a51-983b-03f0daba0291">
-          <AttributeID>Nombre Dia</AttributeID>
-          <Name>Nombre Dia</Name>
         </AttributeRelationship>
       </AttributeRelationships>
       <OrderBy>Key</OrderBy>
       <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
       <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
     </Attribute>
-    <Attribute dwd:design-time-name="5195528d-e2a6-4db7-9acc-d6cc6a380965">
+    <Attribute dwd:design-time-name="0de7fcf5-8bbf-4aa8-8919-58240b5c6a5a">
       <ID>Fecha</ID>
       <Name>Fecha</Name>
       <Type>Date</Type>
       <KeyColumns>
-        <KeyColumn dwd:design-time-name="6ea75c8a-6b89-4924-8fcd-c0b1927e6b4e">
+        <KeyColumn dwd:design-time-name="24bc38a9-86af-41b2-a372-4d36b77929ad">
           <DataType>Date</DataType>
-          <Source xsi:type="ColumnBinding" dwd:design-time-name="cd87a1e6-5b11-45a6-ade2-a7db464564cc">
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="e09d4680-5ef2-4720-a3ea-8eccaeba9807">
             <TableID>dbo_Dim_Tiempo</TableID>
             <ColumnID>fecha</ColumnID>
           </Source>
         </KeyColumn>
       </KeyColumns>
-      <NameColumn dwd:design-time-name="9ef304ed-414d-4c9d-b82e-56428f5bc490">
+      <NameColumn dwd:design-time-name="58b445f9-14ba-41c1-8374-9146ebc4550f">
         <DataType>WChar</DataType>
-        <Source xsi:type="ColumnBinding" dwd:design-time-name="aaf3e2d0-9e8b-4270-b1e9-d31269dea7c4">
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="5d8485ed-e8e1-499d-9495-4ac35665c9cd">
           <TableID>dbo_Dim_Tiempo</TableID>
           <ColumnID>fecha</ColumnID>
         </Source>
       </NameColumn>
       <AttributeRelationships>
-        <AttributeRelationship dwd:design-time-name="f3902915-9b6a-4e04-989f-881471c19ca5">
+        <AttributeRelationship dwd:design-time-name="1f25df99-4654-43bf-8d98-441c0362837c">
+          <AttributeID>Nombre Dia</AttributeID>
+          <Name>Nombre Dia</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="7a6a011f-2f7e-492f-a07f-3958a11acbb5">
+          <AttributeID>Dia</AttributeID>
+          <Name>Dia</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="2961b4f8-fb93-44b6-a862-0d7499a8bd55">
           <AttributeID>Mes</AttributeID>
           <Name>Mes</Name>
         </AttributeRelationship>
@@ -187,22 +178,22 @@
       <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
       <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
     </Attribute>
-    <Attribute dwd:design-time-name="f9a26dc0-0946-41fa-b5a3-c7d5ba3a1303">
+    <Attribute dwd:design-time-name="ea45559f-0e00-4f9b-a403-9218348d4ae7">
       <ID>Ano</ID>
       <Name>Ano</Name>
       <Type>Years</Type>
       <KeyColumns>
-        <KeyColumn dwd:design-time-name="10fe9973-31c4-4ae2-9cc7-b07356c3af08">
+        <KeyColumn dwd:design-time-name="68eba31b-0208-4b8d-989f-46dd5b431d25">
           <DataType>Integer</DataType>
-          <Source xsi:type="ColumnBinding" dwd:design-time-name="9fe64c95-e5c1-4959-acd0-b0f3e01d7926">
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="e69a5d20-1e32-47c4-8875-4ba63219db9c">
             <TableID>dbo_Dim_Tiempo</TableID>
             <ColumnID>ano</ColumnID>
           </Source>
         </KeyColumn>
       </KeyColumns>
-      <NameColumn dwd:design-time-name="bc3a2e68-8d03-4876-8e51-ffc46bb551f2">
+      <NameColumn dwd:design-time-name="43dd1f95-894d-4632-97b0-1d4e20996ba6">
         <DataType>WChar</DataType>
-        <Source xsi:type="ColumnBinding" dwd:design-time-name="6bcbe054-e4e9-4587-9408-3637b8c62447">
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="3c109f06-7e90-4a03-a976-54db739a73e4">
           <TableID>dbo_Dim_Tiempo</TableID>
           <ColumnID>ano</ColumnID>
         </Source>
@@ -210,35 +201,35 @@
       <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
       <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
     </Attribute>
-    <Attribute dwd:design-time-name="220023f2-830a-4621-8b9b-b0b110dc73ec">
+    <Attribute dwd:design-time-name="e3ca83c4-f5fe-4dd0-8f2f-31f202a78774">
       <ID>Trimestre</ID>
       <Name>Trimestre</Name>
       <Type>Quarters</Type>
       <KeyColumns>
-        <KeyColumn dwd:design-time-name="0a6a36af-b3f2-4224-a714-5fba757a3f9f">
+        <KeyColumn dwd:design-time-name="96cea415-ca57-46f3-a325-b987a61a05c8">
           <DataType>Integer</DataType>
-          <Source xsi:type="ColumnBinding" dwd:design-time-name="6129f693-ced9-438e-9b2f-100137632c96">
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="d92779c6-782b-42e1-b09d-7be8983de600">
             <TableID>dbo_Dim_Tiempo</TableID>
             <ColumnID>trimestre</ColumnID>
           </Source>
         </KeyColumn>
-        <KeyColumn dwd:design-time-name="cf26b92b-e76d-4481-8069-e3fa63d3ce09">
+        <KeyColumn dwd:design-time-name="7523d242-10a8-422a-a183-7c474b8617e9">
           <DataType>Integer</DataType>
-          <Source xsi:type="ColumnBinding" dwd:design-time-name="b3285ed8-7225-4c68-98d9-7a8f060dd1f1">
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="df5abd66-7980-4258-bce5-dc32b56d1f53">
             <TableID>dbo_Dim_Tiempo</TableID>
             <ColumnID>ano</ColumnID>
           </Source>
         </KeyColumn>
       </KeyColumns>
-      <NameColumn dwd:design-time-name="9f544446-1db8-443b-b336-9be430e6ad07">
+      <NameColumn dwd:design-time-name="249e925f-40c9-4c47-993b-ff9e62f2fb93">
         <DataType>WChar</DataType>
-        <Source xsi:type="ColumnBinding" dwd:design-time-name="fb0ccbb0-aed5-407d-b8a5-9d39dfdc073e">
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="b910ae65-862f-4075-892b-9296ff2767c2">
           <TableID>dbo_Dim_Tiempo</TableID>
           <ColumnID>trimestre</ColumnID>
         </Source>
       </NameColumn>
       <AttributeRelationships>
-        <AttributeRelationship dwd:design-time-name="00d53bcc-a5c1-4a87-b62c-4ea1a4e799a0">
+        <AttributeRelationship dwd:design-time-name="b04d0785-c0ab-4371-9346-4e24c995e6dc">
           <AttributeID>Ano</AttributeID>
           <Name>Ano</Name>
         </AttributeRelationship>
@@ -246,36 +237,40 @@
       <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
       <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
     </Attribute>
-    <Attribute dwd:design-time-name="362e0228-0c2a-4893-8994-08defdab87c3">
+    <Attribute dwd:design-time-name="70560e32-6c9b-478b-a190-467365b923f3">
       <ID>Mes</ID>
       <Name>Mes</Name>
       <Type>Months</Type>
       <KeyColumns>
-        <KeyColumn dwd:design-time-name="942e8812-5564-44c0-88f8-babae7b62941">
+        <KeyColumn dwd:design-time-name="6248ef92-9e77-42b4-96e1-9e9ee0b262ed">
           <DataType>Integer</DataType>
-          <Source xsi:type="ColumnBinding" dwd:design-time-name="7301e256-c3e5-4291-b588-84d0485bc0c1">
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="ce31098c-a586-4a50-9509-a6346d611fc6">
             <TableID>dbo_Dim_Tiempo</TableID>
             <ColumnID>ano</ColumnID>
           </Source>
         </KeyColumn>
-        <KeyColumn dwd:design-time-name="964fc5cc-a427-4a06-9bbf-4cd80ff92cf7">
+        <KeyColumn dwd:design-time-name="c4331b88-f103-4bec-8804-13187ff51407">
           <DataType>Integer</DataType>
-          <Source xsi:type="ColumnBinding" dwd:design-time-name="2a1fdc2b-0e14-4a8d-a61b-c5a1542065cb">
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="b64b40ba-b3ce-4279-8c68-fc73d9fecc27">
             <TableID>dbo_Dim_Tiempo</TableID>
             <ColumnID>mes</ColumnID>
           </Source>
         </KeyColumn>
       </KeyColumns>
-      <NameColumn dwd:design-time-name="aa4fcbeb-faf1-45e2-8254-4254c35663fc">
+      <NameColumn dwd:design-time-name="b8be2134-4bb5-4897-a149-f77e9fd351c1">
         <DataType>WChar</DataType>
         <DataSize>20</DataSize>
-        <Source xsi:type="ColumnBinding" dwd:design-time-name="29588a7a-a714-4cb8-a7a6-cad38fb39688">
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="82445709-3a77-446a-96cb-0d79c5cf5a75">
           <TableID>dbo_Dim_Tiempo</TableID>
           <ColumnID>nombre_mes</ColumnID>
         </Source>
       </NameColumn>
       <AttributeRelationships>
-        <AttributeRelationship dwd:design-time-name="1c28f6fa-2986-40b0-a4d5-6d2ba057faef">
+        <AttributeRelationship dwd:design-time-name="e301ac3a-716d-4048-9310-0119686d4c82">
+          <AttributeID>Nombre Mes</AttributeID>
+          <Name>Nombre Mes</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="6b5b2044-ab68-416b-b42c-6d6e5f339342">
           <AttributeID>Trimestre</AttributeID>
           <Name>Trimestre</Name>
         </AttributeRelationship>
@@ -283,14 +278,14 @@
       <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
       <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
     </Attribute>
-    <Attribute dwd:design-time-name="5bacb1e8-e373-4993-bc6d-2e5660d836bb">
+    <Attribute dwd:design-time-name="2689d1fa-6082-4d11-9cc8-9c91186af425">
       <ID>Nombre Mes</ID>
       <Name>Nombre Mes</Name>
       <KeyColumns>
-        <KeyColumn dwd:design-time-name="a0e3d76c-5b58-49fe-939e-8d5b04ef91d6">
+        <KeyColumn dwd:design-time-name="01a8d394-aa65-4055-81b5-c0f6ebf9fe8b">
           <DataType>WChar</DataType>
           <DataSize>20</DataSize>
-          <Source xsi:type="ColumnBinding" dwd:design-time-name="1cc96a87-d71e-453a-8743-8ff1d8821fdf">
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="0b08d763-17c3-4a77-b5f6-af0b289d6aba">
             <TableID>dbo_Dim_Tiempo</TableID>
             <ColumnID>nombre_mes</ColumnID>
           </Source>
@@ -299,22 +294,22 @@
       <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
       <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
     </Attribute>
-    <Attribute dwd:design-time-name="8068a8f1-6c65-4daf-ab3e-bf893050079c">
+    <Attribute dwd:design-time-name="198c80c4-2595-48ff-9a21-7a35b5dceecd">
       <ID>Dia</ID>
       <Name>Dia</Name>
       <Type>Days</Type>
       <KeyColumns>
-        <KeyColumn dwd:design-time-name="e16adddc-a52e-4549-97dc-4b8d0da47a20">
+        <KeyColumn dwd:design-time-name="dbc2c3ba-c82e-42b6-a236-0009cd54a912">
           <DataType>Integer</DataType>
-          <Source xsi:type="ColumnBinding" dwd:design-time-name="2ecf4f30-0f0a-4699-8140-ff8a52a39878">
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="e494516c-1491-4426-a51d-6e8d144deb28">
             <TableID>dbo_Dim_Tiempo</TableID>
             <ColumnID>dia</ColumnID>
           </Source>
         </KeyColumn>
       </KeyColumns>
-      <NameColumn dwd:design-time-name="54756f84-ccd4-488f-bd25-bbb110aa1c18">
+      <NameColumn dwd:design-time-name="d4cbc42d-8cd7-4ff7-8df6-d1ed0ee5eac7">
         <DataType>WChar</DataType>
-        <Source xsi:type="ColumnBinding" dwd:design-time-name="48eb27c9-ade6-4a00-9b11-ef7695a0c800">
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="45194b72-fdd8-4b8a-9eed-83d3f566fff4">
           <TableID>dbo_Dim_Tiempo</TableID>
           <ColumnID>dia</ColumnID>
         </Source>
@@ -322,14 +317,14 @@
       <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
       <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
     </Attribute>
-    <Attribute dwd:design-time-name="e508ab31-f516-42aa-858f-186d4dd28471">
+    <Attribute dwd:design-time-name="87752990-91a7-4738-9b7c-49490268f2c1">
       <ID>Nombre Dia</ID>
       <Name>Nombre Dia</Name>
       <KeyColumns>
-        <KeyColumn dwd:design-time-name="c1dc3891-4f25-42c7-b339-9dc71be7ce4b">
+        <KeyColumn dwd:design-time-name="86cec0c3-a2d7-4844-94e3-20010b1ef31e">
           <DataType>WChar</DataType>
           <DataSize>20</DataSize>
-          <Source xsi:type="ColumnBinding" dwd:design-time-name="c9aa236b-52d6-4e09-81d1-1ab94b56ffe4">
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="2c30a45f-721f-426b-b917-613687c8a893">
             <TableID>dbo_Dim_Tiempo</TableID>
             <ColumnID>nombre_dia</ColumnID>
           </Source>
@@ -340,26 +335,26 @@
     </Attribute>
   </Attributes>
   <Hierarchies>
-    <Hierarchy dwd:design-time-name="10189667-fe10-4629-9da6-801f344c022c">
+    <Hierarchy dwd:design-time-name="8b5be386-7ea2-46e6-8c9d-92057ea76b5d">
       <ID>Hierarchy</ID>
-      <Name>Tiempo-Jerarquia</Name>
+      <Name>Tiempo</Name>
       <Levels>
-        <Level dwd:design-time-name="1f887f6b-5542-467b-9fbf-eb94b8348663">
+        <Level dwd:design-time-name="0609a8c3-f390-4325-8840-0c6a30084f8e">
           <ID>Ano</ID>
           <Name>Ano</Name>
           <SourceAttributeID>Ano</SourceAttributeID>
         </Level>
-        <Level dwd:design-time-name="3a9e439e-77b4-4038-b36e-5a07f3a4675c">
+        <Level dwd:design-time-name="12ec4d39-228d-4f30-b7d8-4e0c718b2e0c">
           <ID>Trimestre</ID>
           <Name>Trimestre</Name>
           <SourceAttributeID>Trimestre</SourceAttributeID>
         </Level>
-        <Level dwd:design-time-name="12e64abd-e551-45cb-9978-548972907eab">
+        <Level dwd:design-time-name="c1d24fac-a885-4a71-9898-efefbb4f6a3a">
           <ID>Mes</ID>
           <Name>Mes</Name>
           <SourceAttributeID>Mes</SourceAttributeID>
         </Level>
-        <Level dwd:design-time-name="58a1ab31-f319-4b1e-a6cf-b861fb5f341c">
+        <Level dwd:design-time-name="42c93df4-9dc3-47e8-b64e-7ccd38fe01e7">
           <ID>Fecha</ID>
           <Name>Fecha</Name>
           <SourceAttributeID>Fecha</SourceAttributeID>
