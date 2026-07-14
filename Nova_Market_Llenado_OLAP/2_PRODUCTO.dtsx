@@ -11,8 +11,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="2_PRODUCTO"
   DTS:PackageType="5"
-  DTS:VersionBuild="3"
-  DTS:VersionGUID="{503C659D-714F-4BA7-9D54-6F1AC185586D}">
+  DTS:VersionBuild="6"
+  DTS:VersionGUID="{196BFBF7-F127-469B-9364-6AA03A6A752C}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
@@ -138,6 +138,12 @@
                       cachedName="fecha_creacion"
                       externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[fecha_creacion]"
                       lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[fecha_creacion]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[alta_demanda]"
+                      cachedDataType="i4"
+                      cachedName="alta_demanda"
+                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[alta_demanda]"
+                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[alta_demanda]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
@@ -170,6 +176,10 @@
                       refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[fecha_creacion]"
                       dataType="dbTimeStamp"
                       name="fecha_creacion" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[alta_demanda]"
+                      dataType="bool"
+                      name="alta_demanda" />
                   </externalMetadataColumns>
                 </input>
               </inputs>
@@ -229,7 +239,16 @@
     p.nombre AS nombre_producto,
     c.nombre_categoria AS categoria,
     pr.nombre_razon_social AS proveedor,
-    p.fecha_creacion
+    p.fecha_creacion,
+    CASE
+        WHEN p.id_producto IN (
+            SELECT TOP 20 PERCENT dv.id_producto
+            FROM DETALLE_VENTAS dv
+            GROUP BY dv.id_producto
+            ORDER BY SUM(dv.cantidad) DESC
+        ) THEN 1
+        ELSE 0
+    END AS alta_demanda
 FROM PRODUCTO p
 INNER JOIN CATEGORIA c
     ON p.id_categoria = c.id_categoria
@@ -329,6 +348,15 @@ INNER JOIN PROVEEDOR pr
                       lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[fecha_creacion]"
                       name="fecha_creacion"
                       truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[alta_demanda]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[alta_demanda]"
+                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[alta_demanda]"
+                      name="alta_demanda"
+                      truncationRowDisposition="FailComponent" />
                   </outputColumns>
                   <externalMetadataColumns
                     isUsed="True">
@@ -361,6 +389,10 @@ INNER JOIN PROVEEDOR pr
                       refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[fecha_creacion]"
                       dataType="dbTimeStamp"
                       name="fecha_creacion" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[alta_demanda]"
+                      dataType="i4"
+                      name="alta_demanda" />
                   </externalMetadataColumns>
                 </output>
                 <output
@@ -403,6 +435,11 @@ INNER JOIN PROVEEDOR pr
                       dataType="dbTimeStamp"
                       lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[fecha_creacion]"
                       name="fecha_creacion" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[alta_demanda]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[alta_demanda]"
+                      name="alta_demanda" />
                     <outputColumn
                       refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
                       dataType="i4"

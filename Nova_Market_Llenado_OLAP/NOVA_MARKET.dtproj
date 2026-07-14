@@ -26,7 +26,7 @@
           <SSIS:Property SSIS:Name="CreatorComputerName">DESKTOP-8SREN3U</SSIS:Property>
           <SSIS:Property SSIS:Name="Description">
           </SSIS:Property>
-          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAIyFEvtHB2Uq+ITqmZUk/hwAAAAACAAAAAAAQZgAAAAEAACAAAABqxR8IIu20T21Ba6xkuwrC79Tv3j5C5nnWBYTWS+QslQAAAAAOgAAAAAIAACAAAAB2piB2vz8liMmwNirNaMQmKHuSHD/VPZ3/Awf1Qk053ZAAAABuIEppOJ7JYgkj5vHD9a/2hMHagmmYaklcUHNLVQkkk243k8X0mOSFaoeA227tXH3M0TIa9R3ZoedH4EyiXZbsvQcxNvs4MjSO7s6vLYVo5IqoaTqWCp8kMZzz+aKgqlHo7/mt01DyPluc8zVmDI5bPEUHAKOUvZXOGnjNR+Ydr2nI3DYeZFCVPldBxLdY20JAAAAATGNd+GntweQWE29zhK7ESkAbGcZUBj9a/bBi+ErYvbkKE1vkgiWzxKOgDWXMGgCAIRkAgEKAw00JgP9FhdWcew==</SSIS:Property>
+          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAIyFEvtHB2Uq+ITqmZUk/hwAAAAACAAAAAAAQZgAAAAEAACAAAADpUFqdRuHYZmlXCRL4ifonTJJw+5AzKY18L3ED8ek7LQAAAAAOgAAAAAIAACAAAACW8vGHtfl50Fiil6TaXuX/D/yY7y+RiYlcJWwUdtrFMZAAAAC3+3qGHTxhAclDCYREwVH9Z2HYK/5XeyleA5XNhQMHNMl+RHe6yKCuZNPGL3l73qITEJcKfHZNDe/F5gUhLyHX6UO8BfHml+0ule0+2cUZB0jZW/P11rAlntHxT4s5x6kCKLWOB7Kcxr+SNRywxcviDA89aRFQJ1WIt4xCsJkrqhQQE2EiZyayOLvVhtH//CNAAAAAxUepVU145rSRfmqeYplhe2p+cruBQWImZlfxzY5ByAmKREddCYZe4ccmP14YGS/pT0JsjKAG3NqKzkYoaR9Wxw==</SSIS:Property>
           <SSIS:Property SSIS:Name="FormatVersion">1</SSIS:Property>
         </SSIS:Properties>
         <SSIS:Packages>
@@ -35,6 +35,7 @@
           <SSIS:Package SSIS:Name="3_CLIENTE.dtsx" SSIS:EntryPoint="1" />
           <SSIS:Package SSIS:Name="4_UBICACION.dtsx" SSIS:EntryPoint="1" />
           <SSIS:Package SSIS:Name="5_HECHOS.dtsx" SSIS:EntryPoint="1" />
+          <SSIS:Package SSIS:Name="6_Fact_Inventario.dtsx" SSIS:EntryPoint="1" />
         </SSIS:Packages>
         <SSIS:ConnectionManagers>
           <SSIS:ConnectionManager SSIS:Name="DESKTOP-8SREN3U.NovaMarket_OLAP.conmgr" />
@@ -346,10 +347,10 @@
                 <SSIS:Property SSIS:Name="Name">1_TIEMPO</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionBuild">12</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">17</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{560C09B6-0EC7-453B-8C86-3DB09D5AAFD9}</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{2C34574E-5A6D-4A5D-8554-F084C94D7E4E}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>
@@ -363,10 +364,10 @@
                 <SSIS:Property SSIS:Name="Name">2_PRODUCTO</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionBuild">3</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">6</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{503C659D-714F-4BA7-9D54-6F1AC185586D}</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{196BFBF7-F127-469B-9364-6AA03A6A752C}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>
@@ -380,10 +381,10 @@
                 <SSIS:Property SSIS:Name="Name">Package1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionBuild">6</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">7</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{8BB6EC48-4266-41E3-AE2A-5EAF2B21E785}</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{32B594DE-B070-4472-B085-51F83B526C40}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>
@@ -397,10 +398,10 @@
                 <SSIS:Property SSIS:Name="Name">Package1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionBuild">1</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">2</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{2BE7F228-020F-4BA5-8FCF-98644D91D6EF}</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{978F5ADD-EBDC-41C2-A73D-659ADC1A177B}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>
@@ -414,10 +415,27 @@
                 <SSIS:Property SSIS:Name="Name">Package1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionBuild">3</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">6</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{49804F2A-BA3B-4AF2-81E1-3EB0C9AA7734}</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{20603FAB-E382-4A6F-B27C-823C0BFB7089}</SSIS:Property>
+                <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
+                <SSIS:Property SSIS:Name="Description">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="ProtectionLevel">1</SSIS:Property>
+              </SSIS:Properties>
+              <SSIS:Parameters />
+            </SSIS:PackageMetaData>
+            <SSIS:PackageMetaData SSIS:Name="6_Fact_Inventario.dtsx">
+              <SSIS:Properties>
+                <SSIS:Property SSIS:Name="ID">{9418ADC7-7157-4645-AF8C-C60C22B44548}</SSIS:Property>
+                <SSIS:Property SSIS:Name="Name">6_Fact_Inventario</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">2</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionComments">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{E180CBAE-366F-4324-86C9-350824D2F376}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>

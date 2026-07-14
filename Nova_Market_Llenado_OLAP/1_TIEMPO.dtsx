@@ -11,8 +11,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="1_TIEMPO"
   DTS:PackageType="5"
-  DTS:VersionBuild="13"
-  DTS:VersionGUID="{6CB1338C-F104-4D3F-A57D-0F7BCE7C43DF}">
+  DTS:VersionBuild="17"
+  DTS:VersionGUID="{2C34574E-5A6D-4A5D-8554-F084C94D7E4E}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
@@ -147,6 +147,18 @@
                       cachedName="anio"
                       externalMetadataColumnId="Package\TIEMPO\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ano]"
                       lineageId="Package\TIEMPO\OLE DB Source.Outputs[OLE DB Source Output].Columns[anio]" />
+                    <inputColumn
+                      refId="Package\TIEMPO\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[anio_mes]"
+                      cachedDataType="i4"
+                      cachedName="anio_mes"
+                      externalMetadataColumnId="Package\TIEMPO\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[anio_mes]"
+                      lineageId="Package\TIEMPO\OLE DB Source.Outputs[OLE DB Source Output].Columns[anio_mes]" />
+                    <inputColumn
+                      refId="Package\TIEMPO\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[anio_trimestre]"
+                      cachedDataType="i4"
+                      cachedName="anio_trimestre"
+                      externalMetadataColumnId="Package\TIEMPO\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[anio_trimestre]"
+                      lineageId="Package\TIEMPO\OLE DB Source.Outputs[OLE DB Source Output].Columns[anio_trimestre]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
@@ -169,7 +181,7 @@
                     <externalMetadataColumn
                       refId="Package\TIEMPO\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[nombre_mes]"
                       dataType="wstr"
-                      length="20"
+                      length="30"
                       name="nombre_mes" />
                     <externalMetadataColumn
                       refId="Package\TIEMPO\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[dia]"
@@ -178,12 +190,20 @@
                     <externalMetadataColumn
                       refId="Package\TIEMPO\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[nombre_dia]"
                       dataType="wstr"
-                      length="20"
+                      length="30"
                       name="nombre_dia" />
                     <externalMetadataColumn
                       refId="Package\TIEMPO\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ano]"
                       dataType="i4"
                       name="ano" />
+                    <externalMetadataColumn
+                      refId="Package\TIEMPO\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[anio_mes]"
+                      dataType="i4"
+                      name="anio_mes" />
+                    <externalMetadataColumn
+                      refId="Package\TIEMPO\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[anio_trimestre]"
+                      dataType="i4"
+                      name="anio_trimestre" />
                   </externalMetadataColumns>
                 </input>
               </inputs>
@@ -237,16 +257,28 @@
                   dataType="System.String"
                   description="The SQL command to be executed."
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT DISTINCT
-    CAST(v.fecha_VENTAS AS DATE) AS fecha,
-    YEAR(v.fecha_VENTAS) AS anio,
-    DATEPART(QUARTER, v.fecha_VENTAS) AS trimestre,
-    MONTH(v.fecha_VENTAS) AS mes,
-    DATENAME(MONTH, v.fecha_VENTAS) AS nombre_mes,
-    DAY(v.fecha_VENTAS) AS dia,
-    DATENAME(WEEKDAY, v.fecha_VENTAS) AS nombre_dia
-FROM VENTAS v
-ORDER BY fecha;</property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">DECLARE @fecha_inicio DATE = '2020-01-01';
+DECLARE @fecha_fin DATE = '2026-12-31';
+
+;WITH Calendario AS (
+    SELECT @fecha_inicio AS fecha
+    UNION ALL
+    SELECT DATEADD(DAY, 1, fecha)
+    FROM Calendario
+    WHERE fecha &lt; @fecha_fin
+)
+SELECT
+    fecha,
+    YEAR(fecha) AS anio,
+    DATEPART(QUARTER, fecha) AS trimestre,
+    MONTH(fecha) AS mes,
+    DATENAME(MONTH, fecha) AS nombre_mes,
+    DAY(fecha) AS dia,
+    DATENAME(WEEKDAY, fecha) AS nombre_dia,
+    YEAR(fecha) * 100 + MONTH(fecha) AS anio_mes,
+    YEAR(fecha) * 10 + DATEPART(QUARTER, fecha) AS anio_trimestre
+FROM Calendario
+OPTION (MAXRECURSION 0);</property>
                 <property
                   dataType="System.String"
                   description="The variable that contains the SQL command to be executed."
@@ -347,6 +379,24 @@ ORDER BY fecha;</property>
                       lineageId="Package\TIEMPO\OLE DB Source.Outputs[OLE DB Source Output].Columns[nombre_dia]"
                       name="nombre_dia"
                       truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\TIEMPO\OLE DB Source.Outputs[OLE DB Source Output].Columns[anio_mes]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\TIEMPO\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[anio_mes]"
+                      lineageId="Package\TIEMPO\OLE DB Source.Outputs[OLE DB Source Output].Columns[anio_mes]"
+                      name="anio_mes"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\TIEMPO\OLE DB Source.Outputs[OLE DB Source Output].Columns[anio_trimestre]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\TIEMPO\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[anio_trimestre]"
+                      lineageId="Package\TIEMPO\OLE DB Source.Outputs[OLE DB Source Output].Columns[anio_trimestre]"
+                      name="anio_trimestre"
+                      truncationRowDisposition="FailComponent" />
                   </outputColumns>
                   <externalMetadataColumns
                     isUsed="True">
@@ -380,6 +430,14 @@ ORDER BY fecha;</property>
                       dataType="wstr"
                       length="30"
                       name="nombre_dia" />
+                    <externalMetadataColumn
+                      refId="Package\TIEMPO\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[anio_mes]"
+                      dataType="i4"
+                      name="anio_mes" />
+                    <externalMetadataColumn
+                      refId="Package\TIEMPO\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[anio_trimestre]"
+                      dataType="i4"
+                      name="anio_trimestre" />
                   </externalMetadataColumns>
                 </output>
                 <output
@@ -424,6 +482,16 @@ ORDER BY fecha;</property>
                       length="30"
                       lineageId="Package\TIEMPO\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[nombre_dia]"
                       name="nombre_dia" />
+                    <outputColumn
+                      refId="Package\TIEMPO\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[anio_mes]"
+                      dataType="i4"
+                      lineageId="Package\TIEMPO\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[anio_mes]"
+                      name="anio_mes" />
+                    <outputColumn
+                      refId="Package\TIEMPO\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[anio_trimestre]"
+                      dataType="i4"
+                      lineageId="Package\TIEMPO\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[anio_trimestre]"
+                      name="anio_trimestre" />
                     <outputColumn
                       refId="Package\TIEMPO\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
                       dataType="i4"

@@ -11,8 +11,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="3"
-  DTS:VersionGUID="{49804F2A-BA3B-4AF2-81E1-3EB0C9AA7734}">
+  DTS:VersionBuild="4"
+  DTS:VersionGUID="{58442570-9E47-437F-8357-712E7436CC68}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
@@ -206,11 +206,11 @@
                       externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[porcentaje_margen]"
                       lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[porcentaje_margen]" />
                     <inputColumn
-                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[stock_actual]"
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[id_pedido]"
                       cachedDataType="i4"
-                      cachedName="stock_actual"
-                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[stock_actual]"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[stock_actual]" />
+                      cachedName="id_pedido"
+                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[id_pedido]"
+                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[id_pedido]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
@@ -293,9 +293,9 @@
                       precision="5"
                       scale="2" />
                     <externalMetadataColumn
-                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[stock_actual]"
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[id_pedido]"
                       dataType="i4"
-                      name="stock_actual" />
+                      name="id_pedido" />
                   </externalMetadataColumns>
                 </input>
               </inputs>
@@ -350,32 +350,32 @@
                   description="The SQL command to be executed."
                   name="SqlCommand"
                   UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT
-    dt.id_tiempo,
-    dp.id_producto,
-    dc.id_cliente,
-    du.id_ubicacion,
-    dv.cantidad AS cantidad_vendida,
-    dv.precio_unitario,
-    p.precio_compra AS costo_unitario,
-    dv.descuento,
-    ROUND((dv.subtotal * 0.18), 2) AS igv,
-    dv.subtotal AS total_venta,
-    ROUND((dv.cantidad * p.precio_compra), 2) AS total_costo,
-    ROUND((dv.subtotal - (dv.cantidad * p.precio_compra)), 2) AS margen_bruto,
-    ROUND((dv.subtotal - (dv.cantidad * p.precio_compra)) - (dv.subtotal * 0.18), 2) AS margen_neto,
-    ROUND((((dv.subtotal - (dv.cantidad * p.precio_compra)) - (dv.subtotal * 0.18)) / dv.subtotal) * 100, 2) AS porcentaje_margen,
-    p.stock_actual
-FROM 
-    [NovaMarket_OLTP].[dbo].[VENTAS] v
-    INNER JOIN [NovaMarket_OLTP].[dbo].[DETALLE_VENTAS] dv ON v.id_VENTAS = dv.id_VENTAS
-    INNER JOIN [NovaMarket_OLTP].[dbo].[PRODUCTO] p ON dv.id_producto = p.id_producto
-    INNER JOIN [NovaMarket_OLTP].[dbo].[CLIENTE] c ON v.id_cliente = c.id_cliente
-    INNER JOIN [NovaMarket_OLAP].[dbo].[Dim_Tiempo] dt ON CAST(v.fecha_VENTAS AS DATE) = dt.fecha
-    INNER JOIN [NovaMarket_OLAP].[dbo].[Dim_Producto] dp ON p.codigo_barras COLLATE SQL_Latin1_General_CP1_CI_AS = dp.codigo_barras COLLATE SQL_Latin1_General_CP1_CI_AS
-    INNER JOIN [NovaMarket_OLAP].[dbo].[Dim_Cliente] dc ON c.nombre_completo COLLATE SQL_Latin1_General_CP1_CI_AS = dc.nombre_completo COLLATE SQL_Latin1_General_CP1_CI_AS
-    INNER JOIN [NovaMarket_OLAP].[dbo].[Dim_Ubicacion] du ON c.ciudad COLLATE SQL_Latin1_General_CP1_CI_AS = du.ciudad COLLATE SQL_Latin1_General_CP1_CI_AS AND c.departamento COLLATE SQL_Latin1_General_CP1_CI_AS = du.departamento COLLATE SQL_Latin1_General_CP1_CI_AS
-WHERE 
-    v.estado_VENTAS IN ('Confirmado', 'Enviado', 'Entregado')</property>
+      dt.id_tiempo,
+      dp.id_producto,
+      dc.id_cliente,
+      du.id_ubicacion,
+      v.id_VENTAS AS id_pedido,
+      dv.cantidad AS cantidad_vendida,
+      dv.precio_unitario,
+      p.precio_compra AS costo_unitario,
+      dv.descuento,
+      ROUND((dv.subtotal * 0.18), 2) AS igv,
+      dv.subtotal AS total_venta,
+      ROUND((dv.cantidad * p.precio_compra), 2) AS total_costo,
+      ROUND((dv.subtotal - (dv.cantidad * p.precio_compra)), 2) AS margen_bruto,
+      ROUND((dv.subtotal - (dv.cantidad * p.precio_compra)) - (dv.subtotal * 0.18), 2) AS margen_neto,
+      ROUND(((dv.subtotal - (dv.cantidad * p.precio_compra)) - (dv.subtotal * 0.18)) / dv.subtotal * 100, 2) AS porcentaje_margen
+  FROM
+      [NovaMarket_OLTP].[dbo].[VENTAS] v
+      INNER JOIN [NovaMarket_OLTP].[dbo].[DETALLE_VENTAS] dv ON v.id_VENTAS = dv.id_VENTAS
+      INNER JOIN [NovaMarket_OLTP].[dbo].[PRODUCTO] p ON dv.id_producto = p.id_producto
+      INNER JOIN [NovaMarket_OLTP].[dbo].[CLIENTE] c ON v.id_cliente = c.id_cliente
+      INNER JOIN [NovaMarket_OLAP].[dbo].[Dim_Tiempo] dt ON CAST(v.fecha_VENTAS AS DATE) = dt.fecha
+      INNER JOIN [NovaMarket_OLAP].[dbo].[Dim_Producto] dp ON p.codigo_barras COLLATE SQL_Latin1_General_CP1_CI_AS = dp.codigo_barras COLLATE SQL_Latin1_General_CP1_CI_AS
+      INNER JOIN [NovaMarket_OLAP].[dbo].[Dim_Cliente] dc ON c.nombre_completo COLLATE SQL_Latin1_General_CP1_CI_AS = dc.nombre_completo COLLATE SQL_Latin1_General_CP1_CI_AS
+      INNER JOIN [NovaMarket_OLAP].[dbo].[Dim_Ubicacion] du ON c.ciudad COLLATE SQL_Latin1_General_CP1_CI_AS = du.ciudad COLLATE SQL_Latin1_General_CP1_CI_AS AND c.departamento COLLATE SQL_Latin1_General_CP1_CI_AS = du.departamento COLLATE SQL_Latin1_General_CP1_CI_AS
+  WHERE
+      v.estado_VENTAS IN ('Confirmado', 'Enviado', 'Entregado')</property>
                 <property
                   dataType="System.String"
                   description="The variable that contains the SQL command to be executed."
@@ -556,13 +556,13 @@ WHERE
                       scale="9"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[stock_actual]"
+                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[id_pedido]"
                       dataType="i4"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[stock_actual]"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[stock_actual]"
-                      name="stock_actual"
+                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[id_pedido]"
+                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[id_pedido]"
+                      name="id_pedido"
                       truncationRowDisposition="FailComponent" />
                   </outputColumns>
                   <externalMetadataColumns
@@ -642,9 +642,9 @@ WHERE
                       precision="38"
                       scale="9" />
                     <externalMetadataColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[stock_actual]"
+                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[id_pedido]"
                       dataType="i4"
-                      name="stock_actual" />
+                      name="id_pedido" />
                   </externalMetadataColumns>
                 </output>
                 <output
@@ -672,6 +672,11 @@ WHERE
                       dataType="i4"
                       lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[id_ubicacion]"
                       name="id_ubicacion" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[id_pedido]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[id_pedido]"
+                      name="id_pedido" />
                     <outputColumn
                       refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[cantidad_vendida]"
                       dataType="i4"
@@ -741,11 +746,6 @@ WHERE
                       precision="38"
                       scale="9" />
                     <outputColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[stock_actual]"
-                      dataType="i4"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[stock_actual]"
-                      name="stock_actual" />
-                    <outputColumn
                       refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
                       dataType="i4"
                       lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
@@ -799,13 +799,13 @@ WHERE
       <GraphLayout
         Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="150,42"
-          Id="Package\Data Flow Task\OLE DB Source"
-          TopLeft="505,83" />
-        <NodeLayout
           Size="171,42"
           Id="Package\Data Flow Task\OLE DB Destination"
           TopLeft="472,314" />
+        <NodeLayout
+          Size="150,42"
+          Id="Package\Data Flow Task\OLE DB Source"
+          TopLeft="505,83" />
         <EdgeLayout
           Id="Package\Data Flow Task.Paths[OLE DB Source Output]"
           TopLeft="580,125">
@@ -844,14 +844,6 @@ WHERE
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\Data Flow Task\OLE DB Source">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
     design-time-name="Package\Data Flow Task\OLE DB Destination">
     <Properties>
       <Property>
@@ -861,6 +853,14 @@ WHERE
         <Name>TableInfoObjectType</Name>
         <Value
           type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Data Flow Task\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
