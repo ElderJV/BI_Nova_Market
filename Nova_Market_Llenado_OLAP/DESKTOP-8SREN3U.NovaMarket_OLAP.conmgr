@@ -1,0 +1,12 @@
+﻿<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="DESKTOP-8SREN3U.NovaMarket_OLAP"
+  DTS:DTSID="{416B3CEC-D62F-4C3C-ACA3-FE696D7CCEA6}"
+  DTS:CreationName="OLEDB">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectRetryCount="1"
+      DTS:ConnectRetryInterval="5"
+      DTS:ConnectionString="Data Source=DESKTOP-8SREN3U;Initial Catalog=NovaMarket_OLAP;Provider=SQLNCLI11.1;Integrated Security=SSPI;Application Name=SSIS-NOVA_MARKET-{416B3CEC-D62F-4C3C-ACA3-FE696D7CCEA6}DESKTOP-8SREN3U.NovaMarket_OLAP;Auto Translate=False;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>
