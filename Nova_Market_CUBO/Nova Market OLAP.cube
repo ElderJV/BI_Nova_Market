@@ -819,7 +819,20 @@ AVG(
 ),
 FORMAT_STRING = "#,##0.00",
 VISIBLE = 1,
-ASSOCIATED_MEASURE_GROUP = 'Fact Inventario';</Text>
+ASSOCIATED_MEASURE_GROUP = 'Fact Inventario';
+CREATE MEMBER CURRENTCUBE.[Measures].[MargenBrutoPorcentaje] AS
+IIF(
+    [Measures].[Total Venta] = 0,
+    NULL,
+    (
+        ([Measures].[Total Venta] - [Measures].[Total Costo])
+        /
+        [Measures].[Total Venta]
+    ) * 100
+),
+FORMAT_STRING = "#,##0.00""%""",
+VISIBLE = 1,
+ASSOCIATED_MEASURE_GROUP = 'Hecho Ventas';</Text>
         </Command>
       </Commands>
     </MdxScript>
@@ -920,6 +933,20 @@ END</Status>
       <Status>CASE
     WHEN [Measures].[DiasCoberturaInventario] &gt;= 15 AND [Measures].[DiasCoberturaInventario] &lt;= 30 THEN 1
     WHEN [Measures].[DiasCoberturaInventario] &gt;= 10 AND [Measures].[DiasCoberturaInventario] &lt; 45 THEN 0
+    ELSE -1
+END</Status>
+      <TrendGraphic>Standard Arrow</TrendGraphic>
+      <StatusGraphic>Traffic Light</StatusGraphic>
+    </Kpi>
+    <Kpi dwd:design-time-name="b56cd362-db6b-4869-837a-401943cc2397">
+      <ID>KPI 6</ID>
+      <Name>KPI_MargenBruto</Name>
+      <AssociatedMeasureGroupID>Hecho Ventas</AssociatedMeasureGroupID>
+      <Value>[Measures].[MargenBrutoPorcentaje]</Value>
+      <Goal>30</Goal>
+      <Status>CASE
+    WHEN [Measures].[MargenBrutoPorcentaje] &gt;= 30 THEN 1
+    WHEN [Measures].[MargenBrutoPorcentaje] &gt;= 20 THEN 0
     ELSE -1
 END</Status>
       <TrendGraphic>Standard Arrow</TrendGraphic>
