@@ -11,8 +11,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="7 Gastos"
   DTS:PackageType="5"
-  DTS:VersionBuild="1"
-  DTS:VersionGUID="{080FD392-B597-4AEB-80BD-677F74B5BE17}">
+  DTS:VersionBuild="2"
+  DTS:VersionGUID="{BBABF10F-A446-4ED3-BDDE-6357064EA99F}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
@@ -412,14 +412,6 @@ INNER JOIN [NovaMarket_OLAP].[dbo].[Dim_Tiempo] dt ON g.fecha_gasto = dt.fecha</
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\Data Flow Task\OLE DB Source">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
     design-time-name="Package\Data Flow Task\OLE DB Destination">
     <Properties>
       <Property>
@@ -429,6 +421,14 @@ INNER JOIN [NovaMarket_OLAP].[dbo].[Dim_Tiempo] dt ON g.fecha_gasto = dt.fecha</
         <Name>TableInfoObjectType</Name>
         <Value
           type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Data Flow Task\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
