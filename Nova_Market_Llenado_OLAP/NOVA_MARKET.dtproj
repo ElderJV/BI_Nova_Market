@@ -26,7 +26,7 @@
           <SSIS:Property SSIS:Name="CreatorComputerName">DESKTOP-8SREN3U</SSIS:Property>
           <SSIS:Property SSIS:Name="Description">
           </SSIS:Property>
-          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAIyFEvtHB2Uq+ITqmZUk/hwAAAAACAAAAAAAQZgAAAAEAACAAAADpUFqdRuHYZmlXCRL4ifonTJJw+5AzKY18L3ED8ek7LQAAAAAOgAAAAAIAACAAAACW8vGHtfl50Fiil6TaXuX/D/yY7y+RiYlcJWwUdtrFMZAAAAC3+3qGHTxhAclDCYREwVH9Z2HYK/5XeyleA5XNhQMHNMl+RHe6yKCuZNPGL3l73qITEJcKfHZNDe/F5gUhLyHX6UO8BfHml+0ule0+2cUZB0jZW/P11rAlntHxT4s5x6kCKLWOB7Kcxr+SNRywxcviDA89aRFQJ1WIt4xCsJkrqhQQE2EiZyayOLvVhtH//CNAAAAAxUepVU145rSRfmqeYplhe2p+cruBQWImZlfxzY5ByAmKREddCYZe4ccmP14YGS/pT0JsjKAG3NqKzkYoaR9Wxw==</SSIS:Property>
+          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAIyFEvtHB2Uq+ITqmZUk/hwAAAAACAAAAAAAQZgAAAAEAACAAAACADS1Z9XPzLV5kYqDzaD9w3J8PktHUtyrrQ/u3XVWxHAAAAAAOgAAAAAIAACAAAADS08HDklgbb/qHO0/PCYzpUx1brt8J1rMI06FcWT6GJZAAAACPa9eYsE/7MX+P78/hn+3DmTsTmZnJ8nwVlDk9J3Rd9F2ON/93KotIUBKj09m6pJUFyM0+3ek/662EJ8rvHM+AujmYt5TIQFdd1oj5ebLyfAjYoQRB3VCkYBSe534+RX2XZuzL3QxdQUcaMukjD3gnsuASycFcGZkjb4Sd6YJjYdnWqDl5VCoPVxC8hNYr4j5AAAAAo4GzqIKShrQ+Njtp6FS/p9Xy0JAVx9vS1EmUheYLKRrdAQywEsbQCzmsz6cZG7HYoOPbfSfxhpabtqVxCChp3g==</SSIS:Property>
           <SSIS:Property SSIS:Name="FormatVersion">1</SSIS:Property>
         </SSIS:Properties>
         <SSIS:Packages>
@@ -36,6 +36,7 @@
           <SSIS:Package SSIS:Name="4_UBICACION.dtsx" SSIS:EntryPoint="1" />
           <SSIS:Package SSIS:Name="5_HECHOS.dtsx" SSIS:EntryPoint="1" />
           <SSIS:Package SSIS:Name="6_Fact_Inventario.dtsx" SSIS:EntryPoint="1" />
+          <SSIS:Package SSIS:Name="7.Gastos.dtsx" SSIS:EntryPoint="1" />
         </SSIS:Packages>
         <SSIS:ConnectionManagers>
           <SSIS:ConnectionManager SSIS:Name="DESKTOP-8SREN3U.NovaMarket_OLAP.conmgr" />
@@ -436,6 +437,23 @@
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionGUID">{E180CBAE-366F-4324-86C9-350824D2F376}</SSIS:Property>
+                <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
+                <SSIS:Property SSIS:Name="Description">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="ProtectionLevel">1</SSIS:Property>
+              </SSIS:Properties>
+              <SSIS:Parameters />
+            </SSIS:PackageMetaData>
+            <SSIS:PackageMetaData SSIS:Name="7.Gastos.dtsx">
+              <SSIS:Properties>
+                <SSIS:Property SSIS:Name="ID">{B527B64C-2572-404C-931C-E05AC1FB1D80}</SSIS:Property>
+                <SSIS:Property SSIS:Name="Name">7 Gastos</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">1</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionComments">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{080FD392-B597-4AEB-80BD-677F74B5BE17}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>
